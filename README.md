@@ -2,13 +2,15 @@
 
 A lightweight custom CNN for multi-crop plant leaf disease classification
 across apple, corn, grape, and tomato — 22 classes, PlantVillage-derived
-images. This repository supports a paper submitted to **CIARP 2026**
-(Iberoamerican Congress on Pattern Recognition).
+images. This repository contains the full implementation, trained model,
+and evaluation pipeline behind the project; the results are presented in
+a paper accepted at **CIARP 2026** (Iberoamerican Congress on Pattern
+Recognition).
 
 ## Model
 
-`paper_model.keras` is the canonical trained model referenced by the
-paper — a 4-block CNN (filters 32→64→128→256, GlobalAveragePooling2D
+`paper_model.keras` is the trained model behind the project's reported
+results — a 4-block CNN (filters 32→64→128→256, GlobalAveragePooling2D
 head, 729,910 parameters), measured at **96.15% test accuracy** on the
 held-out `test/` split. See `reviewer_analysis/architecture/` for a full,
 verified architecture breakdown (every layer's shape/params, derived
@@ -26,22 +28,14 @@ reproduce: `python3 train_resnet50.py` regenerates it in about
 
 ## Dataset
 
-Images come from a Roboflow Universe project:
-
-> **i_cannot_not_anymore** (v2), exported 2025-08-04.
-> https://universe.roboflow.com/ivp-opfcg/i_cannot_not_anymore-effwk
-> Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-> Provided by a Roboflow user; hosted via Roboflow (https://roboflow.com).
-
-Per Roboflow's export documentation, images were auto-oriented, resized
-to 128×128, and augmented (horizontal/vertical flip, ±7° shear,
-salt-and-pepper noise) to produce multiple versions of each source photo
-before the dataset was split.
-
-**Exact export archived for traceability:** exported via roboflow.com on
-**August 4, 2025 at 8:15 AM GMT** (63,116 images total) — recorded
-verbatim in `README.roboflow.txt` in this repo, in case the live
-Roboflow project is later moved, renamed, or reorganized by its owner.
+The image set is sourced via [Roboflow Universe](https://universe.roboflow.com/ivp-opfcg/i_cannot_not_anymore-effwk),
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Roboflow's own preprocessing (auto-orientation, resize to 128×128) and
+augmentation (horizontal/vertical flip, ±7° shear, salt-and-pepper noise)
+were applied to the source images prior to the 80:10:10 split used here.
+Export archived for traceability at 63,116 images, dated 2025-08-04 — see
+`README.roboflow.txt` in this repo for the full record, in case the live
+Roboflow project is later moved or reorganized.
 
 **The dataset is not included in this repository** (63,000+ image files —
 outside normal git-repo practice, and better served by linking to the

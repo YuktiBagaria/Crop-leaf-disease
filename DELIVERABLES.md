@@ -111,11 +111,12 @@ the loaded checkpoint, not assumed from prior documentation.
 
 Full analysis and both chart files already produced in
 `reviewer_analysis/`:
-- `reviewer_analysis/class_distribution_train.png` — per-class training
-  image counts, sorted, bar chart.
-- `reviewer_analysis/class_distribution_all_splits.png` — train/valid/test
-  shown side by side in the same class order, confirming the split
-  preserved class proportions.
+
+![Training-set class distribution, 22 classes, sorted by count, imbalance ratio 19.5:1](reviewer_analysis/class_distribution_train.png)
+*`reviewer_analysis/class_distribution_train.png` — per-class training image counts, sorted, bar chart.*
+
+![Class distribution across train, valid, and test splits, same class order](reviewer_analysis/class_distribution_all_splits.png)
+*`reviewer_analysis/class_distribution_all_splits.png` — train/valid/test shown side by side in the same class order, confirming the split preserved class proportions.*
 
 **Imbalance ratio: 19.5:1** (train split: largest class Tomato Yellow Leaf
 Curl Virus at 9,066 images, smallest class Apple Cedar apple rust at 465
