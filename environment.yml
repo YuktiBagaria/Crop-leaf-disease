@@ -1,0 +1,21 @@
+# Conda environment for the multi-crop leaf disease CNN (CIARP 2026
+# camera-ready). See requirements.txt / README.md's "Environment" section
+# for the important caveat about the self-built ROCm TensorFlow -- it is
+# NOT a normal pip/conda package and this file alone will not give you a
+# working install. Set up ROCm + a from-source TensorFlow build first,
+# then create this environment for everything else.
+name: leaf-disease-cnn
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.0.2
+  - pandas=2.3.1
+  - matplotlib=3.10.5
+  - seaborn=0.13.2
+  - scikit-learn=1.7.1
+  - pip
+  - pip:
+      - keras==3.11.1
+      - opencv-python==4.12.0.88
+      # - tensorflow_rocm==2.20.0.dev0+selfbuilt  # NOT installable via pip -- build from source, see README.md

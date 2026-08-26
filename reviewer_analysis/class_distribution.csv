@@ -1,0 +1,24 @@
+class,train,valid,test,total
+Apple___Apple_scab,1056,126,152,1334
+Apple___Black_rot,1044,137,136,1317
+Apple___Cedar_apple_rust,465,62,58,585
+Apple___healthy,2739,381,344,3464
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,939,86,114,1139
+Corn_(maize)___Common_rust_,2133,234,247,2614
+Corn_(maize)___Northern_Leaf_Blight,1746,193,210,2149
+Corn_(maize)___healthy,2067,226,247,2540
+Grape___Black_rot,2052,251,245,2548
+Grape___Esca_(Black_Measles),2493,264,288,3045
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot),1833,239,226,2298
+Grape___healthy,786,86,75,947
+Tomato___Bacterial_spot,3765,433,439,4637
+Tomato___Early_blight,1743,201,218,2162
+Tomato___Late_blight,3288,404,401,4093
+Tomato___Leaf_Mold,1638,202,204,2044
+Tomato___Septoria_leaf_spot,3132,349,378,3859
+Tomato___Spider_mites Two-spotted_spider_mite,2949,346,347,3642
+Tomato___Target_Spot,2439,293,298,3030
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,9066,1208,1127,11401
+Tomato___Tomato_mosaic_virus,675,77,71,823
+Tomato___healthy,2790,343,312,3445
+TOTAL,50838,6141,6137,63116

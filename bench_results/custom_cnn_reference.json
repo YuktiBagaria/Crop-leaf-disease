@@ -1,0 +1,23 @@
+{
+  "model_name": "Our CNN",
+  "model_path": "checkpoints/best_model_epoch13_valacc0.9608.keras",
+  "params_total": 729910,
+  "test_accuracy": 0.9615,
+  "avg_epoch_time_s": 90.75,
+  "epoch_time_measurements": {
+    "first_run_single_epoch_including_cache_population_s": 175.89,
+    "second_run_two_epoch_probe": {
+      "warmup_epoch_including_cache_population_s": 106.22,
+      "steady_state_epoch_s": 90.75
+    }
+  },
+  "inference_latency": {
+    "n_measured": 90,
+    "n_warmup": 10,
+    "mean_ms": 8.380932278103298,
+    "median_ms": 8.36336612701416,
+    "std_ms": 0.07236328854192597
+  },
+  "note": "Reference row, not a new training run. test_accuracy confirmed by prior full test-set evaluation (96.15% measured, 0.04pts from the paper's 96.11% claim). params confirmed via model.count_params() on the checkpoint. inference_latency measured directly against this checkpoint using bench_common.measure_inference_latency() -- identical method (batch=1, 100-image average, 10-image warmup discarded) used for MobileNetV3Small and ResNet50, so that column is genuinely comparable.\n\navg_epoch_time_s HISTORY (this checkpoint was not trained with this session's EpochTimer, so all epoch-time numbers here are from separate timing-only probes of train_and_evaluate.py's architecture -- fresh random init each time, 729,910 params confirmed via assertion, weights always discarded, nothing ever saved):\n1) First probe: a single epoch, measured 175.89s. This necessarily includes one-time tf.data .cache() population cost for the 50,838-image train set (same effect that inflated the original MobileNetV3Small/ResNet50 Step-0 probes to 36.2s/143.9s on their first epoch alone). Preserved above as epoch_time_measurements.first_run_single_epoch_including_cache_population_s -- NOT overwritten, kept on record.\n2) Second probe: 2 fresh epochs run back-to-back (epoch 1 untimed warm-up including cache population -- measured 106.22s for reference even though 'untimed' was requested, EpochTimer records it regardless; epoch 2 steady-state -- measured 90.75s). avg_epoch_time_s above is now set to this 90.75s steady-state figure, since it is the fairer comparison point against MobileNetV3Small's (27.48s) and ResNet50's (34.40s) avg_epoch_time_s, both of which are averaged across their FULL multi-epoch training runs where the same one-time cache cost is diluted by many fast subsequent epochs.\n\nIMPORTANT CAVEAT, flagged rather than resolved: unlike MobileNetV3Small (28s warm-up -> ~4s steady-state, ~7x drop) and ResNet50 (72s warm-up -> ~28-36s steady-state, ~2-2.5x drop), this CNN's steady-state (90.75s) was only modestly faster than its own warm-up (106.22s), a ~15% drop, not a dramatic one. Most likely explanation: this architecture runs two full-resolution Conv2D passes per block before each pooling step (no depthwise-separable convolutions like MobileNetV3 uses), so it plausibly has substantially more FLOPs per image than MobileNetV3Small despite having fewer total parameters -- params and compute cost are not the same thing, and this is a legitimate architectural finding relevant to REVIEWER_CHANGES.md item 4's pretrained-vs-scratch discussion, not a bug. Separately, the two warm-up measurements taken in this session (175.89s vs 106.22s) differ by ~40% for what should be an identical computation (same architecture, same data, same environment) -- a real run-to-run variance on this self-built ROCm TF build, consistent with the GPU non-determinism already noted elsewhere in this benchmark's evaluation-accuracy checks. Neither of these caveats has been further investigated; flagging for the user's judgment before this number goes in the paper.",
+  "source_checkpoint": "checkpoints/best_model_epoch13_valacc0.9608.keras"
+}

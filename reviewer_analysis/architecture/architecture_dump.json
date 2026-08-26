@@ -1,0 +1,492 @@
+{
+  "model_path": "checkpoints/best_model_epoch13_valacc0.9608.keras",
+  "total_params_model_count_params": 729910,
+  "total_params_summed_from_layers": 729910,
+  "match": true,
+  "layers": [
+    {
+      "index": 0,
+      "name": "conv2d",
+      "class": "Conv2D",
+      "output_shape": [
+        null,
+        128,
+        128,
+        32
+      ],
+      "params": 896,
+      "trainable": true,
+      "filters": 32,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "same",
+      "activation": "relu",
+      "dtype_policy": "{'module': 'keras', 'class_name': 'DTypePolicy', 'config': {'name': 'float32'}, 'registered_name': None}"
+    },
+    {
+      "index": 1,
+      "name": "batch_normalization",
+      "class": "BatchNormalization",
+      "output_shape": [
+        null,
+        128,
+        128,
+        32
+      ],
+      "params": 128,
+      "trainable": true,
+      "momentum": 0.99,
+      "epsilon": 0.001
+    },
+    {
+      "index": 2,
+      "name": "conv2d_1",
+      "class": "Conv2D",
+      "output_shape": [
+        null,
+        126,
+        126,
+        32
+      ],
+      "params": 9248,
+      "trainable": true,
+      "filters": 32,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "valid",
+      "activation": "relu",
+      "dtype_policy": "{'module': 'keras', 'class_name': 'DTypePolicy', 'config': {'name': 'float32'}, 'registered_name': None}"
+    },
+    {
+      "index": 3,
+      "name": "batch_normalization_1",
+      "class": "BatchNormalization",
+      "output_shape": [
+        null,
+        126,
+        126,
+        32
+      ],
+      "params": 128,
+      "trainable": true,
+      "momentum": 0.99,
+      "epsilon": 0.001
+    },
+    {
+      "index": 4,
+      "name": "max_pooling2d",
+      "class": "MaxPooling2D",
+      "output_shape": [
+        null,
+        63,
+        63,
+        32
+      ],
+      "params": 0,
+      "trainable": true,
+      "pool_size": [
+        2,
+        2
+      ],
+      "strides": [
+        2,
+        2
+      ]
+    },
+    {
+      "index": 5,
+      "name": "dropout",
+      "class": "Dropout",
+      "output_shape": [
+        null,
+        63,
+        63,
+        32
+      ],
+      "params": 0,
+      "trainable": true,
+      "rate": 0.25
+    },
+    {
+      "index": 6,
+      "name": "conv2d_2",
+      "class": "Conv2D",
+      "output_shape": [
+        null,
+        63,
+        63,
+        64
+      ],
+      "params": 18496,
+      "trainable": true,
+      "filters": 64,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "same",
+      "activation": "relu",
+      "dtype_policy": "{'module': 'keras', 'class_name': 'DTypePolicy', 'config': {'name': 'float32'}, 'registered_name': None}"
+    },
+    {
+      "index": 7,
+      "name": "batch_normalization_2",
+      "class": "BatchNormalization",
+      "output_shape": [
+        null,
+        63,
+        63,
+        64
+      ],
+      "params": 256,
+      "trainable": true,
+      "momentum": 0.99,
+      "epsilon": 0.001
+    },
+    {
+      "index": 8,
+      "name": "conv2d_3",
+      "class": "Conv2D",
+      "output_shape": [
+        null,
+        61,
+        61,
+        64
+      ],
+      "params": 36928,
+      "trainable": true,
+      "filters": 64,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "valid",
+      "activation": "relu",
+      "dtype_policy": "{'module': 'keras', 'class_name': 'DTypePolicy', 'config': {'name': 'float32'}, 'registered_name': None}"
+    },
+    {
+      "index": 9,
+      "name": "batch_normalization_3",
+      "class": "BatchNormalization",
+      "output_shape": [
+        null,
+        61,
+        61,
+        64
+      ],
+      "params": 256,
+      "trainable": true,
+      "momentum": 0.99,
+      "epsilon": 0.001
+    },
+    {
+      "index": 10,
+      "name": "max_pooling2d_1",
+      "class": "MaxPooling2D",
+      "output_shape": [
+        null,
+        30,
+        30,
+        64
+      ],
+      "params": 0,
+      "trainable": true,
+      "pool_size": [
+        2,
+        2
+      ],
+      "strides": [
+        2,
+        2
+      ]
+    },
+    {
+      "index": 11,
+      "name": "dropout_1",
+      "class": "Dropout",
+      "output_shape": [
+        null,
+        30,
+        30,
+        64
+      ],
+      "params": 0,
+      "trainable": true,
+      "rate": 0.25
+    },
+    {
+      "index": 12,
+      "name": "conv2d_4",
+      "class": "Conv2D",
+      "output_shape": [
+        null,
+        30,
+        30,
+        128
+      ],
+      "params": 73856,
+      "trainable": true,
+      "filters": 128,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "same",
+      "activation": "relu",
+      "dtype_policy": "{'module': 'keras', 'class_name': 'DTypePolicy', 'config': {'name': 'float32'}, 'registered_name': None}"
+    },
+    {
+      "index": 13,
+      "name": "batch_normalization_4",
+      "class": "BatchNormalization",
+      "output_shape": [
+        null,
+        30,
+        30,
+        128
+      ],
+      "params": 512,
+      "trainable": true,
+      "momentum": 0.99,
+      "epsilon": 0.001
+    },
+    {
+      "index": 14,
+      "name": "conv2d_5",
+      "class": "Conv2D",
+      "output_shape": [
+        null,
+        28,
+        28,
+        128
+      ],
+      "params": 147584,
+      "trainable": true,
+      "filters": 128,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "valid",
+      "activation": "relu",
+      "dtype_policy": "{'module': 'keras', 'class_name': 'DTypePolicy', 'config': {'name': 'float32'}, 'registered_name': None}"
+    },
+    {
+      "index": 15,
+      "name": "batch_normalization_5",
+      "class": "BatchNormalization",
+      "output_shape": [
+        null,
+        28,
+        28,
+        128
+      ],
+      "params": 512,
+      "trainable": true,
+      "momentum": 0.99,
+      "epsilon": 0.001
+    },
+    {
+      "index": 16,
+      "name": "max_pooling2d_2",
+      "class": "MaxPooling2D",
+      "output_shape": [
+        null,
+        14,
+        14,
+        128
+      ],
+      "params": 0,
+      "trainable": true,
+      "pool_size": [
+        2,
+        2
+      ],
+      "strides": [
+        2,
+        2
+      ]
+    },
+    {
+      "index": 17,
+      "name": "dropout_2",
+      "class": "Dropout",
+      "output_shape": [
+        null,
+        14,
+        14,
+        128
+      ],
+      "params": 0,
+      "trainable": true,
+      "rate": 0.3
+    },
+    {
+      "index": 18,
+      "name": "conv2d_6",
+      "class": "Conv2D",
+      "output_shape": [
+        null,
+        14,
+        14,
+        256
+      ],
+      "params": 295168,
+      "trainable": true,
+      "filters": 256,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "same",
+      "activation": "relu",
+      "dtype_policy": "{'module': 'keras', 'class_name': 'DTypePolicy', 'config': {'name': 'float32'}, 'registered_name': None}"
+    },
+    {
+      "index": 19,
+      "name": "batch_normalization_6",
+      "class": "BatchNormalization",
+      "output_shape": [
+        null,
+        14,
+        14,
+        256
+      ],
+      "params": 1024,
+      "trainable": true,
+      "momentum": 0.99,
+      "epsilon": 0.001
+    },
+    {
+      "index": 20,
+      "name": "max_pooling2d_3",
+      "class": "MaxPooling2D",
+      "output_shape": [
+        null,
+        7,
+        7,
+        256
+      ],
+      "params": 0,
+      "trainable": true,
+      "pool_size": [
+        2,
+        2
+      ],
+      "strides": [
+        2,
+        2
+      ]
+    },
+    {
+      "index": 21,
+      "name": "dropout_3",
+      "class": "Dropout",
+      "output_shape": [
+        null,
+        7,
+        7,
+        256
+      ],
+      "params": 0,
+      "trainable": true,
+      "rate": 0.4
+    },
+    {
+      "index": 22,
+      "name": "global_average_pooling2d",
+      "class": "GlobalAveragePooling2D",
+      "output_shape": [
+        null,
+        256
+      ],
+      "params": 0,
+      "trainable": true
+    },
+    {
+      "index": 23,
+      "name": "dense",
+      "class": "Dense",
+      "output_shape": [
+        null,
+        512
+      ],
+      "params": 131584,
+      "trainable": true,
+      "units": 512,
+      "activation": "relu",
+      "dtype_policy": "{'module': 'keras', 'class_name': 'DTypePolicy', 'config': {'name': 'float32'}, 'registered_name': None}"
+    },
+    {
+      "index": 24,
+      "name": "batch_normalization_7",
+      "class": "BatchNormalization",
+      "output_shape": [
+        null,
+        512
+      ],
+      "params": 2048,
+      "trainable": true,
+      "momentum": 0.99,
+      "epsilon": 0.001
+    },
+    {
+      "index": 25,
+      "name": "dropout_4",
+      "class": "Dropout",
+      "output_shape": [
+        null,
+        512
+      ],
+      "params": 0,
+      "trainable": true,
+      "rate": 0.5
+    },
+    {
+      "index": 26,
+      "name": "dense_1",
+      "class": "Dense",
+      "output_shape": [
+        null,
+        22
+      ],
+      "params": 11286,
+      "trainable": true,
+      "units": 22,
+      "activation": "softmax",
+      "dtype_policy": "{'module': 'keras', 'class_name': 'DTypePolicy', 'config': {'name': 'float32'}, 'registered_name': None}"
+    }
+  ]
+}

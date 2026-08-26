@@ -1,0 +1,56 @@
+# Staged for public release -- see PUBLIC_RELEASE_NOTES.md for the full
+# rationale behind every exclusion below. Nothing listed here has been
+# deleted from disk; this only controls what would be committed if/when
+# this repo is git-init'd and pushed.
+
+# broken local venv (not a real interpreter -- see PUBLIC_RELEASE_NOTES.md)
+.venv/
+
+# Jupyter autosave copies -- superseded drafts, also leak local paths
+# (/home/<username>/...) in cell outputs
+.ipynb_checkpoints/
+
+__pycache__/
+*.pyc
+
+# local Claude Code session state, not a project artifact
+.claude/
+
+# CONFIDENTIAL -- pre-publication peer review material. Do not publish
+# before checking CIARP/Springer's review-confidentiality policy. See
+# PUBLIC_RELEASE_NOTES.md, item 1.
+REVIEWER_CHANGES.md
+CLAUDE.md
+
+# training data -- not redistributed in-repo; README.md documents how to
+# fetch it from Roboflow instead (63k+ files, would dominate repo size)
+train/
+valid/
+test/
+
+# 100 near-duplicate epoch checkpoints (846MB) -- paper_model.keras is the
+# single canonical shipped weights file. See PUBLIC_RELEASE_NOTES.md, item 4.
+checkpoints/
+
+# 15 TensorBoard runs from restarted/interrupted training sessions (8.8MB) --
+# development-time noise, not a clean single run. See PUBLIC_RELEASE_NOTES.md, item 4.
+logs/
+
+# concatenation of 11 restarted training runs with resetting epoch numbers --
+# confusing if read as a single curve, and does not even correspond to
+# paper_model.keras's own training run. See PUBLIC_RELEASE_NOTES.md, item 4.
+training_log.csv
+
+# superseded / non-canonical model files -- see PUBLIC_RELEASE_NOTES.md, item 4.
+# best_model.keras is also 213MB, over GitHub's 100MB per-file limit.
+best_model.keras
+final_model.keras
+interrupted_model.keras
+emergency_save.keras
+model.h5
+mobilenetv3_baseline_extended.keras
+mobilenetv3_baseline_original_35ep.keras
+
+# 157MB, over GitHub's 100MB per-file limit -- excluded rather than LFS'd.
+# README.md documents regenerating it via train_resnet50.py (~14 min).
+resnet50_baseline.keras
